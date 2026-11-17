@@ -1,6 +1,8 @@
 package es.dam.torneos.model;
 
 import jakarta.persistence.*;
+import java.util.ArrayList;
+import java.util.List;
 
 @Entity
 @Table(name = "combate")
@@ -36,6 +38,10 @@ public class Combate {
     @Column(nullable = false, length = 20)
     private EstadoCombate estado = EstadoCombate.PENDIENTE;
 
+    /** Pokémon que participaron y ataques que usaron (se rellena al registrar el resultado). */
+    @OneToMany(mappedBy = "combate", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<PokemonCombate> detalle = new ArrayList<>();
+
     protected Combate() {
     }
 
@@ -43,6 +49,11 @@ public class Combate {
         this.ronda = ronda;
         this.jugador1 = jugador1;
         this.jugador2 = jugador2;
+    }
+
+    public void addDetalle(PokemonCombate pokemonCombate) {
+        detalle.add(pokemonCombate);
+        pokemonCombate.setCombate(this);
     }
 
     public Long getId() { return id; }
@@ -57,4 +68,5 @@ public class Combate {
     public void setTurnos(Integer turnos) { this.turnos = turnos; }
     public EstadoCombate getEstado() { return estado; }
     public void setEstado(EstadoCombate estado) { this.estado = estado; }
+    public List<PokemonCombate> getDetalle() { return detalle; }
 }
