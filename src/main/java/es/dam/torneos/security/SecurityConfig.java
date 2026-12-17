@@ -12,7 +12,8 @@ import org.springframework.security.web.SecurityFilterChain;
 
 /**
  * Reglas de acceso:
- *  - Público (solo lectura): GET /api/salud y GET /api/torneo/** (enlace de los participantes).
+ *  - Público (solo lectura): GET /api/salud, GET /api/torneo/** (datos del torneo para los
+ *    participantes) y los ficheros de la web de participantes (index.html, app.js, estilos.css).
  *  - Todo lo demás exige ser administrador (HTTP Basic con usuario y contraseña).
  */
 @Configuration
@@ -26,6 +27,8 @@ public class SecurityConfig {
                 .authorizeHttpRequests(auth -> auth
                         .requestMatchers("/error").permitAll()
                         .requestMatchers(HttpMethod.GET, "/api/salud", "/api/torneo/**").permitAll()
+                        .requestMatchers(HttpMethod.GET,
+                                "/", "/index.html", "/app.js", "/estilos.css", "/favicon.ico").permitAll()
                         .anyRequest().hasRole("ADMIN"))
                 .httpBasic(Customizer.withDefaults());
         return http.build();

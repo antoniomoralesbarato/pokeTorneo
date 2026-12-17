@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Torneo Pokémon</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+  <header class="cabecera">
+    <h1><span class="bola" aria-hidden="true"></span> Torneo Pokémon</h1>
+  </header>
+
+  <main class="contenedor">
+    <p id="aviso" class="aviso" role="status" hidden></p>
+
+    <section id="entrada" hidden>
+      <h2>Entra a tu torneo</h2>
+      <p>Escribe el código que te ha enviado el organizador.</p>
+      <form method="get" action="" class="form-codigo">
+        <label for="c" class="sr-only">Código del torneo</label>
+        <input id="c" name="c" type="text" autocomplete="off" autocapitalize="off" maxlength="8" placeholder="Código de 8 caracteres" required>
+        <button type="submit">Ver torneo</button>
+      </form>
+    </section>
+
+    <section id="torneo" hidden>
+      <div class="resumen">
+        <div class="resumen-fila">
+          <h2 id="nombre-torneo"></h2>
+          <span id="estado" class="insignia"></span>
+        </div>
+        <progress id="progreso" max="1" value="0"></progress>
+        <p id="progreso-texto" class="suave"></p>
+        <p id="campeon" class="campeon" hidden></p>
+        <div class="resumen-fila">
+          <span id="actualizado" class="suave"></span>
+          <button type="button" id="refrescar" class="secundario">Actualizar</button>
+        </div>
+      </div>
+
+      <div class="pestanas" role="tablist" aria-label="Secciones del torneo">
+        <button role="tab" id="tab-clasificacion" aria-controls="panel-clasificacion" aria-selected="true" tabindex="0">Clasificación</button>
+        <button role="tab" id="tab-combates" aria-controls="panel-combates" aria-selected="false" tabindex="-1">Combates</button>
+        <button role="tab" id="tab-equipos" aria-controls="panel-equipos" aria-selected="false" tabindex="-1">Equipos</button>
+      </div>
+
+      <div id="panel-clasificacion" role="tabpanel" aria-labelledby="tab-clasificacion"></div>
+      <div id="panel-combates" role="tabpanel" aria-labelledby="tab-combates" hidden></div>
+      <div id="panel-equipos" role="tabpanel" aria-labelledby="tab-equipos" hidden></div>
+    </section>
+
+    <noscript><p class="aviso">Esta página necesita JavaScript para mostrar el torneo.</p></noscript>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

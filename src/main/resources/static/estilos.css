@@ -1,0 +1,54 @@
+:root{
+  --fondo:#f6f4f1; --tarjeta:#fff; --texto:#1d1d1f; --suave:#5f6368; --borde:#e0dcd6;
+  --acento:#c8301f; --acento-texto:#fff; --oro:#fff4d6; --ok:#1e7a3c;
+}
+@media (prefers-color-scheme:dark){
+  :root{--fondo:#16181b; --tarjeta:#202327; --texto:#eceef0; --suave:#a3a9b0; --borde:#34383d;
+        --acento:#e0523f; --acento-texto:#16181b; --oro:#3a3320; --ok:#5ccb82;}
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--fondo);color:var(--texto);
+  font:16px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.cabecera{background:var(--acento);color:var(--acento-texto);padding:.75rem 1rem}
+.cabecera h1{margin:0;font-size:1.2rem;max-width:720px;margin-inline:auto;display:flex;align-items:center;gap:.5rem}
+.bola{width:1.1rem;height:1.1rem;border-radius:50%;border:2px solid currentColor;
+  background:linear-gradient(currentColor 0 0) center/100% 2px no-repeat;display:inline-block}
+.contenedor{max-width:720px;margin:0 auto;padding:1rem}
+h2{font-size:1.15rem;margin:0}
+.suave{color:var(--suave);font-size:.9rem;margin:.25rem 0}
+.aviso{background:var(--oro);border:1px solid var(--borde);border-radius:8px;padding:.6rem .8rem}
+.form-codigo{display:flex;gap:.5rem;flex-wrap:wrap}
+input{flex:1 1 12rem;padding:.7rem;font-size:1rem;border:1px solid var(--borde);border-radius:8px;
+  background:var(--tarjeta);color:var(--texto)}
+button{font:inherit;cursor:pointer;border:0;border-radius:8px;padding:.7rem 1rem;
+  background:var(--acento);color:var(--acento-texto)}
+button.secundario{background:transparent;color:var(--texto);border:1px solid var(--borde);padding:.4rem .8rem}
+:focus-visible{outline:3px solid var(--texto);outline-offset:2px}
+.resumen,.tarjeta{background:var(--tarjeta);border:1px solid var(--borde);border-radius:12px;padding:.9rem;margin-bottom:.8rem}
+.resumen-fila{display:flex;justify-content:space-between;align-items:center;gap:.5rem;flex-wrap:wrap}
+.insignia{font-size:.8rem;font-weight:600;border:1px solid var(--borde);border-radius:99px;padding:.15rem .6rem}
+.insignia.fin{color:var(--ok);border-color:var(--ok)}
+progress{width:100%;height:.7rem;margin-top:.6rem;accent-color:var(--acento)}
+.campeon{font-weight:700;background:var(--oro);border-radius:8px;padding:.5rem .7rem;margin:.5rem 0}
+.pestanas{display:flex;gap:.25rem;margin:.8rem 0;border-bottom:1px solid var(--borde)}
+.pestanas button{background:transparent;color:var(--suave);border-radius:8px 8px 0 0;flex:1;padding:.6rem .3rem}
+.pestanas button[aria-selected=true]{color:var(--texto);font-weight:700;box-shadow:inset 0 -3px var(--acento)}
+.tabla-wrap{overflow-x:auto}
+table{width:100%;border-collapse:collapse;background:var(--tarjeta);border-radius:12px}
+th,td{padding:.55rem .5rem;text-align:center;border-bottom:1px solid var(--borde)}
+th:nth-child(2),td:nth-child(2){text-align:left}
+tr.top td{background:var(--oro)}
+td.pos{font-weight:700}
+td.pts{font-weight:700}
+h3.ronda{margin:1rem 0 .4rem;font-size:1rem}
+.combate .vs{font-weight:600}
+.combate .res{margin:.2rem 0;color:var(--suave)}
+.combate .res.hecho{color:var(--ok);font-weight:600}
+details summary{cursor:pointer;color:var(--suave);margin-top:.3rem}
+.lista-det{margin:.4rem 0 0;padding-left:1.1rem}
+.chips{display:flex;flex-wrap:wrap;gap:.3rem;margin:.3rem 0 .6rem}
+.chip{background:var(--fondo);border:1px solid var(--borde);border-radius:99px;padding:.1rem .6rem;font-size:.85rem}
+.pokemon{margin:.5rem 0}
+.pokemon strong{display:block}
+.sr-only{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:no-preference){progress{transition:all .3s}}
