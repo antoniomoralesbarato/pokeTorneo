@@ -185,6 +185,6 @@ src/main/java/es/dam/torneos/
 
 ## Equipo
 
-- *[Antonio Morales Barato]*
-- 2.º DAM, módulo de Proyecto intermodular, curso *[2026-2027]*
-- Repositorio: *[https://github.com/antoniomoralesbarato/pokeTorneo]*
+- *[Nombre y apellidos del equipo]*
+- 2.º DAM, módulo de Proyecto intermodular, curso *[año]*
+- Repositorio: *[enlace al repositorio de GitHub]*
